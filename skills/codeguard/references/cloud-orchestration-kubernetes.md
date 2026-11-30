@@ -1,5 +1,6 @@
 ---
 description: Kubernetes hardening (RBAC, admission policies, network policies, secrets, supply chain)
+version: "2.0.0"
 languages:
 - yaml
 alwaysApply: false
