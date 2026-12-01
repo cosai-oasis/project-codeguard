@@ -52,7 +52,7 @@ The repository keeps optional workflows and supporting tooling separate from the
 | `docs/`, `mkdocs.yml`, and top-level Markdown files | Project documentation and site configuration. |
 | `.github/workflows/` and `.github/ISSUE_TEMPLATE/` | CI workflows and issue templates. |
 
-Maintain detailed guidance in `skills/codeguard/references/<topic>.md` and link each topic from `skills/codeguard/SKILL.md` with the conditions for reading it. Use relative links between reference files. Keep `metadata.codeguard-version` in the skill aligned with the project and plugin versions when preparing a release.
+Maintain detailed guidance in `skills/codeguard/references/<topic>.md` and link each topic from `skills/codeguard/SKILL.md` with the conditions for reading it. Use relative links between reference files. Release versions are maintained in `pyproject.toml` and the plugin manifests. `SKILL.md` does not require a version field; if one is declared, release validation checks that it matches the project version.
 
 ## Validation
 

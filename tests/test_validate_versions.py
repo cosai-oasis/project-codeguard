@@ -82,8 +82,22 @@ class SkillVersionTests(unittest.TestCase):
 
     def test_description_cannot_supply_a_missing_version(self):
         self.write_skill('description: |\n  codeguard-version: "2.0.0"')
-        with self.assertRaises(ValueError):
-            get_skill_codeguard_version(self.root)
+        self.assertIsNone(get_skill_codeguard_version(self.root))
+
+    def test_release_validation_accepts_an_unversioned_skill(self):
+        self.write_skill('name: codeguard\ndescription: Secure coding guidance.')
+        self.assertIsNone(get_skill_codeguard_version(self.root))
+        checks = validate_versions("2.0.0", self.root)
+        self.assertTrue(all(check.matches for check in checks))
+        self.assertEqual(
+            {check.file for check in checks},
+            {
+                "pyproject.toml",
+                ".claude-plugin/plugin.json",
+                ".claude-plugin/marketplace.json",
+                ".codex-plugin/plugin.json",
+            },
+        )
 
     def test_invalid_yaml_or_non_mapping_front_matter_is_rejected(self):
         for front_matter in ("", "null", "plain text", "- item", "metadata: ["):

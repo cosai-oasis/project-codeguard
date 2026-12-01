@@ -1,8 +1,6 @@
 ---
 name: codeguard
 description: "Guides secure implementation, vulnerability remediation, and security review. Use when creating or reviewing code, remediating vulnerabilities, or performing security review, or when code or configuration handles untrusted or external data, dynamic execution, authentication, sessions, authorization, privilege, credentials, secrets, cryptography, files or parsers, native or unsafe memory operations, network listeners or destinations, external service integrations, security logs or externally visible errors, dependencies, builds, deployment, or concurrent access to protected state."
-metadata:
-  codeguard-version: "2.0.0"
 ---
 
 # CodeGuard
@@ -44,7 +42,6 @@ Read every reference whose security boundary the task touches; several may apply
 - [supply-chain-security](references/supply-chain-security.md): adding or updating dependencies; pinning, package hygiene, SBOM, provenance, artifact signing, integrity, private registries, vulnerability management, or compromised-package response
 - [devops-ci-cd-containers](references/devops-ci-cd-containers.md): CI/CD pipelines, Dockerfiles and container images, Node.js in containers, virtual patching, or C/C++ toolchain hardening
 - [iac-security](references/iac-security.md): infrastructure as code; network exposure, data protection, access control, VM and container images, admin access, secrets, or backups
-- [cloud-orchestration-kubernetes](references/cloud-orchestration-kubernetes.md): Kubernetes RBAC, admission policies, network policies, secrets, node hardening, or image provenance
 
 ### Languages and Platforms
 - [framework-and-languages](references/framework-and-languages.md): Django, DRF, Laravel, Symfony, Rails, ASP.NET Core, Java/JAAS, Node.js, or PHP configuration

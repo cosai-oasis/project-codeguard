@@ -7,7 +7,7 @@ Validates that all version strings match across:
 - .claude-plugin/plugin.json
 - .claude-plugin/marketplace.json
 - .codex-plugin/plugin.json
-- skills/codeguard/SKILL.md
+- skills/codeguard/SKILL.md (when a version is declared)
 """
 
 import json
@@ -61,8 +61,8 @@ def get_marketplace_version(root: Path) -> str:
     return data["plugins"][0]["version"]
 
 
-def _read_front_matter_value(path: Path, key: str) -> str:
-    """Read a metadata field, falling back to the legacy top-level field."""
+def _read_front_matter_value(path: Path, key: str) -> str | None:
+    """Read an optional metadata field, with a legacy top-level fallback."""
     content = path.read_text(encoding="utf-8")
     front_matter_match = re.match(
         r"^---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", content, re.DOTALL
@@ -84,14 +84,14 @@ def _read_front_matter_value(path: Path, key: str) -> str:
     elif key in front_matter:
         value = front_matter[key]
     else:
-        raise ValueError(f"Missing {key} in front matter for {path}")
+        return None
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{key} must be a non-empty string in {path}")
     return value
 
 
-def get_skill_codeguard_version(root: Path) -> str:
-    """Read metadata.codeguard-version (also accepts the legacy top-level key)."""
+def get_skill_codeguard_version(root: Path) -> str | None:
+    """Read a nested or legacy skill version, or None when none is declared."""
     skill_path = root / "skills" / "codeguard" / "SKILL.md"
     return _read_front_matter_value(skill_path, "codeguard-version")
 
@@ -134,13 +134,14 @@ def validate_versions(
             get_codex_plugin_version(root),
             False,
         ),
-        VersionCheck(
-            "skills/codeguard/SKILL.md",
-            expected_version,
-            get_skill_codeguard_version(root),
-            False,
-        ),
     ]
+    skill_version = get_skill_codeguard_version(root)
+    if skill_version is not None:
+        checks.append(
+            VersionCheck(
+                "skills/codeguard/SKILL.md", expected_version, skill_version, False
+            )
+        )
 
     # Update matches field
     return [
