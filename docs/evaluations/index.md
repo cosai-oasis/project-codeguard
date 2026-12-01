@@ -225,8 +225,10 @@ not establish whether CodeGuard improves security.
 uv run --locked --group reporting pytest
 ```
 
-CI also runs benchmark artifact checks and Docker tests with fixtures and mock
-generation. New benchmarks provide a `StaticBenchmark` and `StaticGrader`, registered
+CI also validates Docker Compose configuration, verifies pinned benchmark artifacts,
+and checks regex parity. Docker integration tests can be run locally.
+
+New benchmarks provide a `StaticBenchmark` and `StaticGrader`, registered
 in `prefetch.PREPARERS` and `scan.GRADERS`, plus a guide and navigation entry.
 Keep rules and scoring benchmark-specific. Executing candidate programs requires
 a separate isolation design.
