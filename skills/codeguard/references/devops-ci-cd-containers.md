@@ -1,18 +1,3 @@
----
-description: DevOps, CI/CD, and containers (pipeline hardening, artifacts, Docker/K8s images, virtual patching, toolchain)
-languages:
-- docker
-- javascript
-- powershell
-- shell
-- yaml
-alwaysApply: false
-tags:
-- infrastructure
----
-
-rule_id: codeguard-0-devops-ci-cd-containers
-
 ## DevOps, CI/CD, and Containers
 
 Secure the build, packaging, and deployment supply chain: protect pipelines and artifacts, harden containers, and use virtual patching and toolchain flags when necessary.

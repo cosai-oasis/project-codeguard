@@ -1,24 +1,3 @@
----
-description: Authentication and MFA best practices (passwords, MFA, OAuth/OIDC, SAML, recovery, tokens)
-languages:
-- c
-- go
-- java
-- javascript
-- kotlin
-- php
-- python
-- ruby
-- swift
-- typescript
-alwaysApply: false
-tags:
-- authentication
-- web
----
-
-rule_id: codeguard-0-authentication-mfa
-
 ## Authentication & MFA
 
 Build a resilient, user-friendly authentication system that resists credential attacks, protects secrets, and supports strong, phishing-resistant MFA and secure recovery.

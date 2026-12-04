@@ -1,15 +1,3 @@
----
-description: Logging & monitoring (structured telemetry, redaction, integrity, detection & alerting)
-languages:
-- c
-- javascript
-alwaysApply: false
-tags:
-- privacy
----
-
-rule_id: codeguard-0-logging
-
 ## Logging & Monitoring
 
 Produce structured, privacy‑aware telemetry that supports detection, response, and forensics without exposing secrets.

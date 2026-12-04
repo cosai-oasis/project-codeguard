@@ -1,16 +1,3 @@
----
-description: Firmware security (UEFI, BIOS, BMC, embedded boot, updates, SMM, DMA, debug interfaces)
-languages:
-- c
-- cpp
-- rust
-alwaysApply: false
-tags:
-- infrastructure
----
-
-rule_id: codeguard-0-firmware-security
-
 ## Firmware Security (UEFI/EDK II, BIOS, BMC, Embedded)
 
 Secure development of platform and embedded firmware: boot chain integrity, authenticated updates, privileged execution modes (SMM/MM, TrustZone), hardware register and DMA access, debug interfaces, and firmware trust boundaries. Applies to C/C++, Rust, and assembly. Combine with [write-memory-safe-systems-code](write-memory-safe-systems-code.md) for memory-safety and [crypto-algorithms](crypto-algorithms.md) for algorithm selection.

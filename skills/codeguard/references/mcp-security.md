@@ -1,17 +1,3 @@
----
-description: MCP (Model Context Protocol) Security based on CoSAI MCP Security guidelines
-languages:
-- python
-- javascript
-- typescript
-- go
-- rust
-- java
-alwaysApply: false
----
-
-rule_id: codeguard-0-mcp-security
-
 ## MCP (Model Context Protocol) Security
 
 Never deploy MCP servers or clients without proper security controls: cryptographic workload identity, untrusted-input handling, sandboxing, verified server code, secure transport, narrowly scoped tools, human confirmation for risky actions, and auditable logs.

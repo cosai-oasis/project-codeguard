@@ -1,14 +1,3 @@
----
-description: Privacy & data protection (minimization, classification, encryption, rights, transparency)
-languages:
-- javascript
-alwaysApply: false
-tags:
-- privacy
----
-
-rule_id: codeguard-0-privacy-data-protection
-
 ## Privacy & Data Protection
 
 Implement strong cryptography, enforce HTTPS with HSTS, limit any certificate pinning to controlled clients, and provide user privacy features to protect data and anonymity.

@@ -1,16 +1,3 @@
----
-description: 'Mobile app security (iOS/Android): storage, transport, code integrity, biometrics, permissions'
-languages:
-- java
-- javascript
-- kotlin
-- swift
-- xml
-alwaysApply: false
----
-
-rule_id: codeguard-0-mobile-apps
-
 ## Mobile Application Security
 
 Write iOS, Android, and cross‑platform (React Native, Flutter) code that keeps secrets in hardware‑backed storage, treats every IPC entry point and WebView as untrusted input, and never relies on the client for security decisions.

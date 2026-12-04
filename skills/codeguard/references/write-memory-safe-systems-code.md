@@ -1,14 +1,3 @@
----
-description: Memory-safe systems code (C, C++, unsafe Rust, FFI, bounds, ownership, lifetime)
-languages:
-- c
-- cpp
-- rust
-alwaysApply: false
----
-
-rule_id: codeguard-0-write-memory-safe-systems-code
-
 # Write Memory-Safe Systems Code
 
 **Scope:** C, C++, unsafe Rust, FFI and native APIs, manual allocation, raw pointers, buffer and size arithmetic, variadics, unions, and attacker-controlled binary parsing; not memory-safe application code without an unsafe/native boundary, ordinary concurrency, or out-of-scope rewrites.

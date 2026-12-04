@@ -1,24 +1,3 @@
----
-description: Additional Cryptography guidance
-languages:
-- c
-- go
-- java
-- javascript
-- kotlin
-- php
-- python
-- ruby
-- swift
-- typescript
-alwaysApply: false
-tags:
-- data-security
-- secrets
----
-
-rule_id: codeguard-0-additional-cryptography
-
 ## Additional Cryptography & TLS
 
 Apply modern, vetted cryptography for data at rest and in transit. Manage keys safely, configure TLS correctly, deploy HSTS, and consider pinning only when appropriate.
