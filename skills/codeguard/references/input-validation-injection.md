@@ -1,26 +1,3 @@
----
-description: Input validation and injection defense (SQL/SOQL/LDAP/OS), parameterization, prototype pollution
-languages:
-- apex
-- c
-- go
-- html
-- java
-- javascript
-- php
-- powershell
-- python
-- ruby
-- shell
-- sql
-- typescript
-alwaysApply: false
-tags:
-- web
----
-
-rule_id: codeguard-0-input-validation-injection
-
 ## Input Validation & Injection Defense
 
 Ensure untrusted input is validated and never interpreted as code. Prevent injection across SQL, LDAP, OS commands, templating, and JavaScript runtime object graphs.

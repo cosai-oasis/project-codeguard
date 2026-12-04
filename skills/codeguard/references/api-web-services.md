@@ -1,21 +1,3 @@
----
-description: API & Web services security (REST/GraphQL/SOAP), schema validation, authn/z, SSRF
-languages:
-- go
-- java
-- javascript
-- php
-- python
-- ruby
-- typescript
-- xml
-alwaysApply: false
-tags:
-- web
----
-
-rule_id: codeguard-0-api-web-services
-
 ## API & Web Services Security
 
 Secure REST, GraphQL, and SOAP/WS services end‑to‑end: transport, authn/z, schema validation, SSRF controls, DoS limits, and microservice‑safe patterns.

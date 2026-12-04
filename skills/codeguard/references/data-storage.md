@@ -1,18 +1,3 @@
----
-description: Data & storage security (DB isolation, TLS, least privilege, RLS/CLS, backups, auditing)
-languages:
-- c
-- javascript
-- sql
-- yaml
-alwaysApply: false
-tags:
-- data-security
-- infrastructure
----
-
-rule_id: codeguard-0-data-storage
-
 ## Data & Storage Security
 
 Securely configure SQL and NoSQL databases to protect against data breaches and unauthorized access: isolate database servers, encrypt every connection, require strong authentication, keep credentials out of code, enforce least privilege, and harden and monitor the engine.

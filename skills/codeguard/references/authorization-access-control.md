@@ -1,20 +1,3 @@
----
-description: Authorization and access control (RBAC/ABAC/ReBAC, IDOR, mass assignment, transaction auth)
-languages:
-- c
-- go
-- java
-- javascript
-- php
-- python
-- ruby
-- typescript
-- yaml
-alwaysApply: false
----
-
-rule_id: codeguard-0-authorization-access-control
-
 ## Authorization & Access Control
 
 Enforce least privilege and precise access decisions for every request and resource, prevent IDOR and mass assignment, and provide strong transaction authorization where necessary.

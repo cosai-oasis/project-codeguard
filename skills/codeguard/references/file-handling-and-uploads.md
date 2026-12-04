@@ -1,19 +1,3 @@
----
-description: Secure file handling & uploads (validation, storage isolation, scanning, safe delivery)
-languages:
-- c
-- go
-- java
-- javascript
-- php
-- python
-- ruby
-- typescript
-alwaysApply: false
----
-
-rule_id: codeguard-0-file-handling-and-uploads
-
 ## File Handling & Uploads
 
 Accept user files with defense-in-depth: multi-layered validation, safe generated filenames, isolated storage, proper access controls, size limits, and comprehensive monitoring. Never rely on a single validation method.

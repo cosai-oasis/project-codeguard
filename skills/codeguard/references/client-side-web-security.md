@@ -1,17 +1,3 @@
----
-description: Client-side web security (XSS/DOM XSS, CSP, CSRF, clickjacking, XS-Leaks, third-party JS)
-languages:
-- html
-- javascript
-- php
-- typescript
-alwaysApply: false
-tags:
-- web
----
-
-rule_id: codeguard-0-client-side-web-security
-
 ## Client‑side Web Security
 
 Protect browser clients against code injection, request forgery, UI redress, cross‑site leaks, and unsafe third‑party scripts with layered, context‑aware controls.

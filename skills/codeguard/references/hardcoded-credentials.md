@@ -1,12 +1,3 @@
----
-description: No Hardcoded Credentials
-alwaysApply: true
-tags:
-- secrets
----
-
-rule_id: codeguard-1-hardcoded-credentials
-
 ## Hardcoded Credentials
 
 Never store secrets, passwords, API keys, tokens, or any other credentials directly in source code. Treat the codebase as public and untrusted: any credential that appears in source code is compromised and must be revoked and rotated at its provider (removing it from the code or history is not enough), then handled through secure alternatives.

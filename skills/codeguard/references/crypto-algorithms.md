@@ -1,10 +1,3 @@
----
-description: Cryptographic Security Guidelines & Post-Quantum Readiness
-alwaysApply: true
----
-
-rule_id: codeguard-1-crypto-algorithms
-
 ## Cryptographic Algorithms & Post-Quantum Readiness
 
 Use only modern, secure algorithms through high-level APIs, migrate away from broken and deprecated primitives, and prepare for quantum threats with AES-256 and hybrid post-quantum key exchange.

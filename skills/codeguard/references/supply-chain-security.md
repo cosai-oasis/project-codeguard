@@ -1,14 +1,3 @@
----
-description: Dependency & supply chain security (pinning, SBOM, provenance, integrity, private registries)
-languages:
-- docker
-- javascript
-- yaml
-alwaysApply: false
----
-
-rule_id: codeguard-0-supply-chain-security
-
 ## Dependency & Supply Chain Security
 
 Control third‑party risk across ecosystems, from selection and pinning to provenance, scanning, and rapid response.
