@@ -368,7 +368,7 @@ Before conducting a security code review, ensure:
 
 2. **Security Rules & Knowledge Base**
    - Access to security scanning rules from Project CodeGuard, organized in two primary directories:
-     - **[`skills/codeguard/references/`](https://github.com/cosai-oasis/project-codeguard/tree/main/skills/codeguard/references)** - Core security playbooks named `<topic>.md` (e.g., `authentication-mfa.md`, `crypto-algorithms.md`), with canonical rule IDs retained in each reference
+     - **[`skills/codeguard/references/`](https://github.com/cosai-oasis/project-codeguard/tree/main/skills/codeguard/references)** - Core security playbooks named `<topic>.md` (e.g., `authentication-mfa.md`, `crypto-algorithms.md`)
      - **[`sources/rules/owasp/`](https://github.com/cosai-oasis/project-codeguard/tree/main/sources/rules/owasp)** - OWASP-based security guidance (e.g., `codeguard-0-sql-injection-prevention.md`, `codeguard-0-cross-site-scripting-prevention.md`)
    - Understanding of each rule's intent, detection patterns, and remediation guidance
 

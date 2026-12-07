@@ -1,17 +1,3 @@
----
-description: Infrastructure as Code Security
-languages:
-- hcl
-- powershell
-- shell
-- yaml
-alwaysApply: false
-tags:
-- infrastructure
----
-
-rule_id: codeguard-0-iac-security
-
 ## Infrastructure as Code (IaC) Security
 
 When designing cloud infrastructure and writing IaC in languages like Terraform and CloudFormation, use secure practices and defaults that prevent public exposure and follow the principle of least privilege. Actively identify security misconfigurations and provide secure alternatives.

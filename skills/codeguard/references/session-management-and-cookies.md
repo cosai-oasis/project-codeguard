@@ -1,21 +1,3 @@
----
-description: Session management and secure cookies (rotation, fixation, timeouts, theft detection)
-languages:
-- go
-- java
-- javascript
-- php
-- python
-- ruby
-- typescript
-alwaysApply: false
-tags:
-- authentication
-- web
----
-
-rule_id: codeguard-0-session-management-and-cookies
-
 ## Session Management & Cookies
 
 Implement robust, attack-resistant session handling that prevents fixation, hijacking, and theft while maintaining usability.

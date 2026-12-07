@@ -1,12 +1,3 @@
----
-description: Certificate Best Practices
-alwaysApply: true
-tags:
-- secrets
----
-
-rule_id: codeguard-1-digital-certificates
-
 ## Digital Certificates
 
 Identify X.509 certificates embedded in code or loaded from files, flag them for verification of expiration, key strength, signature algorithm, and issuer, and report every concern with a clear explanation and recommended action.

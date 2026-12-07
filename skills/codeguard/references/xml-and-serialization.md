@@ -1,18 +1,3 @@
----
-description: XML security and safe deserialization (DTD/XXE hardening, schema validation, no unsafe native deserialization)
-languages:
-- c
-- go
-- java
-- php
-- python
-- ruby
-- xml
-alwaysApply: false
----
-
-rule_id: codeguard-0-xml-and-serialization
-
 ## XML & Serialization Hardening
 
 Secure parsing and processing of XML and serialized data; prevent XXE, entity expansion, SSRF, DoS, and unsafe deserialization across platforms.

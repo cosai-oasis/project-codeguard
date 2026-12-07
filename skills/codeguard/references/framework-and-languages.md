@@ -1,18 +1,3 @@
----
-description: Framework & language security guides (Django/DRF, Laravel/Symfony/Rails, .NET, Java/JAAS, Node.js, PHP config)
-languages:
-- java
-- javascript
-- kotlin
-- php
-- python
-- ruby
-- typescript
-alwaysApply: false
----
-
-rule_id: codeguard-0-framework-and-languages
-
 ## Framework & Language Guides
 
 Apply secure‑by‑default patterns per platform. Harden configurations, use built‑in protections, and avoid common pitfalls.
