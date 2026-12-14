@@ -131,6 +131,15 @@ def skill_front_matter(snapshot: Mapping[str, bytes]) -> dict:
         for key, value in metadata.items()
     ):
         raise ValueError("Skill metadata must map strings to strings")
+    if name == CODEGUARD_SKILL_NAME and "metadata" in fields:
+        if _METADATA_FIELDS.intersection(fields):
+            raise ValueError("CodeGuard SKILL.md mixes legacy and nested metadata")
+        # CodeGuard release fields form a single versioned metadata block.
+        if not metadata or _METADATA_FIELDS.intersection(metadata):
+            if "codeguard-version" not in metadata or not metadata.keys() <= _METADATA_FIELDS:
+                raise ValueError("CodeGuard SKILL.md has unexpected release metadata")
+            if any(not value.strip() for value in metadata.values()):
+                raise ValueError("CodeGuard metadata values must be non-empty strings")
     if not "".join(lines[end + 1:]).strip():
         raise ValueError("Skill SKILL.md has empty instructions")
     for path in guidance_paths:

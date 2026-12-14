@@ -123,25 +123,65 @@ def test_skill_does_not_infer_a_missing_version(skill_source: Path) -> None:
     assert frozen == original
 
 
-@pytest.mark.parametrize("version", ["1.4.0", "9.8.7"])
+@pytest.mark.parametrize("version", ["1.4.0", "2.0.0", "9.8.7"])
+@pytest.mark.parametrize(
+    "layout",
+    [
+        'codeguard-version: "{version}"\nframework: Project CodeGuard\npurpose: Secure coding\n',
+        'metadata:\n  codeguard-version: "{version}"\n',
+        'metadata:\n  codeguard-version: "{version}"\n  framework: Project CodeGuard\n  purpose: Secure coding\n',
+    ],
+    ids=["legacy", "nested", "nested-with-context"],
+)
 def test_skill_preserves_the_declared_version(
     skill_source: Path,
     version: str,
+    layout: str,
 ) -> None:
     frozen = load_skill_files(skill_source)
     frozen["SKILL.md"] = SKILL.replace(
         b"---\n# CodeGuard\n",
-        (
-            f'codeguard-version: "{version}"\n'
-            "framework: Project CodeGuard\n"
-            "purpose: Secure code generation guidance\n"
-            "---\n# CodeGuard\n"
-        ).encode(),
+        layout.format(version=version).encode() + b"---\n# CodeGuard\n",
     )
     original = dict(frozen)
 
     assert skill_version(skill_front_matter(frozen)) == version
     assert frozen == original
+
+
+@pytest.mark.parametrize(
+    "metadata",
+    [
+        "metadata: null",
+        "metadata: []",
+        "metadata: text",
+        "metadata: {}",
+        "metadata: {framework: Project CodeGuard}",
+        'metadata: {codeguard-version: ""}',
+        'metadata: {codeguard-version: "   "}',
+        "metadata: {codeguard-version: null}",
+        "metadata: {codeguard-version: 2.0}",
+        "metadata: {codeguard-version: true}",
+        'metadata: {codeguard-version: "2.0.0", unexpected: value}',
+        'metadata: {codeguard-version: "2.0.0", purpose: []}',
+        'metadata: {codeguard-version: "2.0.0", purpose: ""}',
+        'codeguard-version: "1.4.0"\nframework: Project CodeGuard\npurpose: Secure coding\n'
+        'metadata: {codeguard-version: "2.0.0"}',
+    ],
+)
+def test_codeguard_rejects_invalid_or_mixed_release_metadata(metadata: str) -> None:
+    content = SKILL.replace(b"---\n# CodeGuard", metadata.encode() + b"\n---\n# CodeGuard")
+    with pytest.raises(ValueError, match="metadata"):
+        skill_front_matter({"SKILL.md": content})
+
+
+@pytest.mark.parametrize(
+    ("metadata", "version"),
+    [("author: Example", "unspecified"), ("author: Example, version: candidate-1", "candidate-1")],
+)
+def test_codeguard_can_use_standard_skill_metadata(metadata: str, version: str) -> None:
+    content = SKILL.replace(b"description:", f"metadata: {{{metadata}}}\ndescription:".encode())
+    assert skill_version(skill_front_matter({"SKILL.md": content})) == version
 
 
 def test_skill_validation_rejects_nonstandard_front_matter(
@@ -367,12 +407,12 @@ def test_standard_skill_metadata_is_preserved(catalog_skill, line_ending, versio
     path, snapshot = catalog_skill("selected")
     snapshot["SKILL.md"] = snapshot["SKILL.md"].replace(b"description:", (
         "license: Apache-2.0\ncompatibility: Offline coding agent.\n"
-        f"allowed-tools: Read\nmetadata:\n  {version_key}: {version}\ndescription:"
+        f"allowed-tools: Read\nmetadata:\n  {version_key}: {version}\n  author: Example\ndescription:"
     ).encode())
     snapshot["SKILL.md"] = snapshot["SKILL.md"].replace(b"\n", line_ending)
     original = dict(snapshot)
     fields = skill_front_matter(snapshot)
-    assert fields["metadata"] == {version_key: version}
+    assert fields["metadata"] == {version_key: version, "author": "Example"}
     assert fields["allowed-tools"] == "Read"
     assert snapshot == original
 

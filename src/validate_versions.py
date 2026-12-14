@@ -7,7 +7,7 @@ Validates that all version strings match across:
 - .claude-plugin/plugin.json
 - .claude-plugin/marketplace.json
 - .codex-plugin/plugin.json
-- skills/codeguard/SKILL.md
+- skills/codeguard/SKILL.md (when a version is declared)
 """
 
 import json
@@ -16,6 +16,8 @@ import sys
 import tomllib
 from pathlib import Path
 from typing import NamedTuple
+
+import yaml
 
 
 class VersionCheck(NamedTuple):
@@ -59,25 +61,37 @@ def get_marketplace_version(root: Path) -> str:
     return data["plugins"][0]["version"]
 
 
-def _read_front_matter_value(path: Path, key: str) -> str:
-    """Read a YAML front-matter value from a markdown file."""
+def _read_front_matter_value(path: Path, key: str) -> str | None:
+    """Read an optional metadata field, with a legacy top-level fallback."""
     content = path.read_text(encoding="utf-8")
-    front_matter_match = re.match(r"^---\s*\n(.*?)\n---\s*\n", content, re.DOTALL)
+    front_matter_match = re.match(
+        r"^---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)", content, re.DOTALL
+    )
     if not front_matter_match:
         raise ValueError(f"Missing front matter in {path}")
-    front_matter = front_matter_match.group(1)
-    value_match = re.search(
-        rf'^{re.escape(key)}:\s*"([^"]+)"\s*$',
-        front_matter,
-        re.MULTILINE,
-    )
-    if not value_match:
-        raise ValueError(f"Missing {key} in front matter for {path}")
-    return value_match.group(1)
+    try:
+        front_matter = yaml.safe_load(front_matter_match.group(1))
+    except yaml.YAMLError as exc:
+        raise ValueError(f"Invalid YAML front matter in {path}") from exc
+    if not isinstance(front_matter, dict):
+        raise ValueError(f"Front matter must be a YAML mapping in {path}")
+
+    metadata = front_matter.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise ValueError(f"metadata must be a YAML mapping in {path}")
+    if key in metadata:
+        value = metadata[key]
+    elif key in front_matter:
+        value = front_matter[key]
+    else:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{key} must be a non-empty string in {path}")
+    return value
 
 
-def get_skill_codeguard_version(root: Path) -> str:
-    """Get codeguard-version from skills/codeguard/SKILL.md."""
+def get_skill_codeguard_version(root: Path) -> str | None:
+    """Read a nested or legacy skill version, or None when none is declared."""
     skill_path = root / "skills" / "codeguard" / "SKILL.md"
     return _read_front_matter_value(skill_path, "codeguard-version")
 
@@ -120,13 +134,14 @@ def validate_versions(
             get_codex_plugin_version(root),
             False,
         ),
-        VersionCheck(
-            "skills/codeguard/SKILL.md",
-            expected_version,
-            get_skill_codeguard_version(root),
-            False,
-        ),
     ]
+    skill_version = get_skill_codeguard_version(root)
+    if skill_version is not None:
+        checks.append(
+            VersionCheck(
+                "skills/codeguard/SKILL.md", expected_version, skill_version, False
+            )
+        )
 
     # Update matches field
     return [
