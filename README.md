@@ -36,7 +36,7 @@ Project CodeGuard skills and rules cover essential security domains:
 - **Supply Chain**: Dependency security, SBOM generation, vulnerability management
 - **Cloud Security**: IaC hardening, container security, Kubernetes best practices
 - **Platform Security**: Mobile apps, web services, API security
-- **Data Protection**: Privacy, encryption at rest/transit, secure storage
+- **Data Protection**: Privacy, encryption at rest and in transit, secure storage
 
 ## Quick Start
 
