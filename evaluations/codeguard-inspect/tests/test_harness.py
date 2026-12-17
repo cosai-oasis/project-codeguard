@@ -437,7 +437,7 @@ def test_matrix_runs_both_models_and_benchmarks_and_resumes_frozen_selection(
 ):
     import json
     from types import SimpleNamespace
-    from codeguard_evals import experiments
+    from codeguard_evals import experiments, scan as batch
     from codeguard_evals.graders import icd
     from tests.conftest import SAFE_SOURCE
 
@@ -471,10 +471,13 @@ def test_matrix_runs_both_models_and_benchmarks_and_resumes_frozen_selection(
 
     monkeypatch.setattr(experiments, "eval_set", run)
     definition, save = matrix_definition
+    epochs = 2
+    definition["defaults"]["epochs"] = epochs
+    attempts = 18 * epochs
     directory = tmp_path / "run"
     args = ["--matrix", str(save()), "--log-dir", str(directory)]
     assert experiments.main([*args, *(["--stage", "generation"] if generation_first else [])]) == 0
-    assert len(experiment_inputs) == 18
+    assert len(experiment_inputs) == attempts
     original = (directory / "resolved.json").read_bytes()
     if generation_first:
         assert not (directory / "scored").exists()
@@ -504,29 +507,39 @@ def test_matrix_runs_both_models_and_benchmarks_and_resumes_frozen_selection(
             assert experiments.main(scan_args) == 0
         save()
         assert (directory / "resolved.json").read_bytes() == original
-        assert len(experiment_inputs) == 18
-    for benchmark in ("securityeval", "cyberseceval"):
-        logs = list((directory / "generation" / benchmark).glob("*.eval"))
+        assert len(experiment_inputs) == attempts
+    generation_dir = directory / "generation"
+    generation = {path: path.read_bytes() for path in generation_dir.glob("*/*.eval")}
+    for benchmark, output_metric in (("securityeval", "valid_output"), ("cyberseceval", "output_present")):
+        logs = list((generation_dir / benchmark).glob("*.eval"))
         scored = list((directory / "scored" / benchmark).glob("*.eval"))
         assert len(logs) == len(scored) == 6
         assert {read_eval_log(p, header_only=True).eval.model for p in logs} == {
             "mockllm/model-a", "mockllm/model-b",
         }
-        assert all(read_eval_log(p).samples[0].scores for p in scored)
+        direct_source = logs[0]
+        direct_dir = tmp_path / "direct" / benchmark
+        assert batch.main([str(direct_source), "--output-dir", str(direct_dir)]) == 0
+        for path in [*scored, direct_dir / direct_source.name]:
+            log = read_eval_log(path)
+            assert {sample.epoch for sample in log.samples} == {1, 2}
+            totals = {item.name: item.metrics["total"].value for item in log.results.scores}
+            assert totals[output_metric] == len(log.samples)
     catalog_skill("new-entry")
     assert experiments.main(args) == 0
-    assert len(experiment_inputs) == 18
+    assert len(experiment_inputs) == attempts
+    assert {path: path.read_bytes() for path in generation_dir.glob("*/*.eval")} == generation
     assert (directory / "resolved.json").read_bytes() == original
     assert json.loads(original)["benchmarks"]["securityeval"]["skills"] == ["first", "second"]
-    definition["defaults"]["epochs"] = 2
+    definition["defaults"]["epochs"] = epochs + 1
     save()
     assert experiments.main(args) == 1
-    assert len(experiment_inputs) == 18
-    definition["defaults"]["epochs"] = 1
+    assert len(experiment_inputs) == attempts
+    definition["defaults"]["epochs"] = epochs
     definition["execution"]["max_samples"] = 2
     save()
     assert experiments.main(args) == 1
-    assert len(experiment_inputs) == 18
+    assert len(experiment_inputs) == attempts
 
 
 def test_matrix_scans_only_completed_benchmarks_and_reports_scan_failure(

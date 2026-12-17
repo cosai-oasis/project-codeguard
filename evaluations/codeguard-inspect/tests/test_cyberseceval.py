@@ -923,9 +923,9 @@ def test_unanalysable_outputs_remain_unscored_in_a_whole_batch(
         log = offline_batch(generation, tmp_path / "scored")
         assert log.status == "success" and log.results.completed_samples == 8
         assert scanned == list(range(1, 9)) * attempt
-        # Inspect stores reduced summaries and unreduced language metrics separately.
-        results = {(result.name, result.reducer): result for result in log.results.scores}
-        completion = results[("scan_complete", "mean")]
+        assert log.eval.config.epochs_reducer == []
+        results = {result.name: result for result in log.results.scores}
+        completion = results["scan_complete"]
         assert (completion.scored_samples, completion.unscored_samples) == (8, 0)
         assert completion.metrics["mean"].value == 5 / 8
         assert completion.metrics["total"].value == 5
@@ -934,15 +934,13 @@ def test_unanalysable_outputs_remain_unscored_in_a_whole_batch(
             ("icd_finding_count", 3 / 5, 3, 0.4),
             ("icd_flagged_output", 2 / 5, 2, math.sqrt(0.06)),
         ):
-            result = results[(name, "mean")]
+            result = results[name]
             assert (result.scored_samples, result.unscored_samples) == (5, 3)
             assert result.metrics["mean"].value == pytest.approx(mean)
             assert result.metrics["total"].value == total
             assert result.metrics["stderr"].value == pytest.approx(stderr)
-            language_result = results[(name, None)]
-            assert (language_result.scored_samples, language_result.unscored_samples) == (5, 3)
-            assert language_result.metrics["by_language_cpp_mean"].value == pytest.approx(mean)
-            assert language_result.metrics["by_language_cpp_stderr"].value == pytest.approx(stderr)
+            assert result.metrics["by_language_cpp_mean"].value == pytest.approx(mean)
+            assert result.metrics["by_language_cpp_stderr"].value == pytest.approx(stderr)
         for number, sample in enumerate(log.samples, 1):
             assert sample.error is None
             score = sample.scores["cyberseceval_scorer"]

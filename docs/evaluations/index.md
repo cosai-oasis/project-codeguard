@@ -180,7 +180,8 @@ uv run --locked python -m codeguard_evals.scan \
 The scanner uses one container per log. If you pass a directory, the command
 selects the latest log for each task. Pass individual log paths to choose them
 yourself. Running the scan again checks every saved output without calling the
-model. Scanner diagnostics go in `<output-dir>/.scan-control/`.
+model. Scan totals count every scored attempt across epochs. Scanner diagnostics
+go in `<output-dir>/.scan-control/`.
 
 Scanners can use up to four CPUs by default; set `CODEGUARD_SCANNER_CPUS=2.0` before
 scanning to use CI's limit. Use one scanner per output directory, retain `.scan.lock`,

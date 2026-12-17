@@ -280,6 +280,7 @@ async def _scan_log(source: Path, output_dir: Path) -> Path:
                     grader.scorer,
                     model="mockllm/model",
                     action="overwrite",
+                    epochs_reducer=[],
                     display="none",
                     copy=False,
                     samples=samples,
