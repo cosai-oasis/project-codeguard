@@ -31,3 +31,4 @@ runs are generated and scanned.
 ## Reports
 
 - [CodeGuard 1.4.0 on SecurityEval](2026-09-codeguard-1.4.0/index.md)
+- [CodeGuard 1.5.0 and 2.0.0 (prerelease) on SecurityEval and CyberSecEval (GPT-6.1 Sol)](2026-11-codeguard-2.0-comparison/index.md)
